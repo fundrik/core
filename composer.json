@@ -70,7 +70,7 @@
 			"@rector",
 			"@phpstan",
 			"@deptrac",
-			"@test --order-by=random --coverage-text",
+			"@test --order-by=random --coverage-text --coverage-clover=.tmp/phpunit/coverage.xml",
 			"@composer run --timeout=900 infection"
 		],
 		"composer-checks": [
@@ -84,8 +84,8 @@
 		"test:coverage": "php -d xdebug.mode=coverage vendor/bin/phpunit --coverage-html=.tmp/phpunit/report-coverage",
 		"phpstan": "vendor/bin/phpstan analyze --memory-limit=2048M",
 		"deptrac": [
-			"vendor/bin/deptrac analyze --report-uncovered",
-			"vendor/bin/deptrac analyze --config-file=deptrac.components.yaml --report-uncovered"
+			"vendor/bin/deptrac analyze --report-uncovered --fail-on-uncovered",
+			"vendor/bin/deptrac analyze --config-file=deptrac.components.yaml --report-uncovered --fail-on-uncovered"
 		],
 		"infection": "php -d auto_prepend_file= vendor/bin/infection --show-mutations --min-msi=100",
 		"rector": "vendor/bin/rector process --dry-run",
