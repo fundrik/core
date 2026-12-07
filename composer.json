@@ -87,7 +87,7 @@
 			"vendor/bin/deptrac analyze --report-uncovered",
 			"vendor/bin/deptrac analyze --config-file=deptrac.components.yaml --report-uncovered"
 		],
-		"infection": "php -d auto_prepend_file= vendor/bin/infection --show-mutations",
+		"infection": "php -d auto_prepend_file= vendor/bin/infection --show-mutations --min-msi=100",
 		"rector": "vendor/bin/rector process --dry-run",
 		"rector:fix": "vendor/bin/rector process"
 	},
